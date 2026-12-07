@@ -43,17 +43,60 @@ function updateCountdown() {
 updateCountdown();
 const countdownTimer = setInterval(updateCountdown, 1000);
 
-// Плавное появление секций при прокрутке.
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
+// // Плавное появление секций при прокрутке.
+// const observer = new IntersectionObserver((entries) => {
+//   entries.forEach(entry => {
+//     if (entry.isIntersecting) {
+//       entry.target.classList.add("visible");
+//       observer.unobserve(entry.target);
+//     }
+//   });
+// }, { threshold: 0.2, delay: 300 });
+// // document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+// document.querySelectorAll(".reveal, [data-stagger]").forEach(el => observer.observe(el));
+(function initReveal() {
+  const elements = document.querySelectorAll(".reveal, [data-stagger]");
+
+  if (!elements.length) return;
+
+  // Учитываем системную настройку пользователя
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    elements.forEach(el => el.classList.add("visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+
+      const element = entry.target;
+
+      element.classList.add("visible");
+      observer.unobserve(element);
+    });
+  }, {
+    root: null,
+    rootMargin: "0px 0px -8% 0px",
+    threshold: 0.08
   });
-}, { threshold: 0.2, delay: 300 });
-// document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-document.querySelectorAll(".reveal, [data-stagger]").forEach(el => observer.observe(el));
+
+  elements.forEach(element => {
+    // Если элемент находится внутри stagger-контейнера,
+    // его появлением управляет родитель.
+    if (
+      element.classList.contains("reveal") &&
+      element.closest("[data-stagger]")
+    ) {
+      return;
+    }
+
+    observer.observe(element);
+  });
+})();
 
 // ---------- Лепестки в hero ----------
 (function createPetals() {
@@ -78,23 +121,62 @@ document.querySelectorAll(".reveal, [data-stagger]").forEach(el => observer.obse
 })();
 
 // ---------- Легкий parallax для hero-контента при скролле ----------
+// (function initParallax() {
+//   const hero = document.querySelector(".hero-content");
+//   if (!hero) return;
+//   let ticking = false;
+//   const onScroll = () => {
+//     if (ticking) return;
+//     ticking = true;
+//     requestAnimationFrame(() => {
+//       const y = window.scrollY;
+//       if (y < window.innerHeight) {
+//         hero.style.transform = `translateY(${y * 0.18}px)`;
+//         hero.style.opacity = String(Math.max(0, 1 - y / (window.innerHeight * 0.9)));
+//       }
+//       ticking = false;
+//     });
+//   };
+//   window.addEventListener("scroll", onScroll, { passive: true });
+// })();
 (function initParallax() {
   const hero = document.querySelector(".hero-content");
-  if (!hero) return;
+  const header = document.querySelector(".hero");
+
+  if (!hero || !header) return;
+
   let ticking = false;
+  let maxScroll = window.innerHeight;
+
+  const updateParallax = () => {
+    const y = Math.min(window.scrollY, maxScroll);
+
+    const progress = y / maxScroll;
+    const translateY = y * 0.18;
+    const opacity = Math.max(0, 1 - progress / 0.9);
+
+    hero.style.setProperty("--parallax-y", `${translateY}px`);
+    hero.style.setProperty("--parallax-opacity", opacity);
+
+    ticking = false;
+  };
+
   const onScroll = () => {
     if (ticking) return;
+
     ticking = true;
-    requestAnimationFrame(() => {
-      const y = window.scrollY;
-      if (y < window.innerHeight) {
-        hero.style.transform = `translateY(${y * 0.18}px)`;
-        hero.style.opacity = String(Math.max(0, 1 - y / (window.innerHeight * 0.9)));
-      }
-      ticking = false;
-    });
+    requestAnimationFrame(updateParallax);
   };
+
+  const onResize = () => {
+    maxScroll = window.innerHeight;
+    onScroll();
+  };
+
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onResize, { passive: true });
+
+  updateParallax();
 })();
 
 // Отправка формы через скрытый iframe: не требует CORS и не уводит гостя с сайта.
