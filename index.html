@@ -104,7 +104,12 @@
         <p class="reveal">Большой банкетный зал "Металлист"<br>г. Кунгур, улица Промышленная, 9</p>
         <p class="venue-hint reveal">Пожалуйста, приезжайте немного заранее, чтобы спокойно занять свои места.</p>
         <div class="reveal">
-          <a class="outline-button " href="https://yandex.ru/maps/-/CXwWvK81" target="_blank" rel="noopener">Открыть карту ↗</a>
+          <a class="outline-button " href="https://yandex.ru/maps/-/CXwWvK81" target="_blank" rel="noopener">
+            Открыть карту
+            <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 17L17 7M17 7H7M17 7V17" stroke="#f4eee5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
         </div>
 
       </div>
@@ -169,11 +174,33 @@
           </div>
           <label class="consent reveal"><input type="checkbox" required><span>Я согласен(на) на обработку указанных данных для организации свадебного торжества.</span></label>
           <div class="reveal">
-            <button class="submit-button" type="submit"><span>Отправить ответ</span><b>↗</b></button>
+            <button class="submit-button" type="submit">
+              <span>Отправить ответ</span>
+              <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="#660017" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
           </div>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           <iframe name="submit-frame" id="submit-frame" title="Отправка анкеты" hidden></iframe>
         </form>
+        <div class="success-block" id="successBlock" aria-live="polite">
+  <div class="success-inner">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <p class="eyebrow light">ОТВЕТ ОТПРАВЛЕН</p>
+    <h3 class="success-title">Спасибо, что <em>вы с нами</em></h3>
+    <p class="success-text">Ваш ответ получен. Мы очень счастливы и с нетерпением ждём встречи!</p>
+    <div class="success-ornament">
+      <span></span> ✦ <span></span>
+    </div>
+    <p class="success-date">06 · 02 · 2027</p>
+    <button class="success-close" type="button" id="successClose">Отлично</button>
+  </div>
+</div>
         <p class="privacy-note reveal">Ваши ответы увидят только организаторы свадьбы.</p>
       </div>
     </section>

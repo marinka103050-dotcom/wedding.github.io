@@ -13,24 +13,6 @@ const countdownEls = {
 // ---------- Countdown с эффектом «flip» ----------
 let prevValues = { days: null, hours: null, minutes: null, seconds: null };
 
-// function updateCountdown() {
-//   const diff = weddingDate.getTime() - Date.now();
-//   if (diff <= 0) {
-//     document.getElementById("countdown").innerHTML =
-//       '<p class="countdown-finished">Сегодня наш особенный день!</p>';
-//     clearInterval(countdownTimer);
-//     return;
-//   }
-//   const values = {
-//     days: Math.floor(diff / 86400000),
-//     hours: Math.floor((diff / 3600000) % 24),
-//     minutes: Math.floor((diff / 60000) % 60),
-//     seconds: Math.floor((diff / 1000) % 60)
-//   };
-//   Object.entries(values).forEach(([key, value]) => {
-//     countdownEls[key].textContent = String(value).padStart(2, "0");
-//   });
-// }
 function updateCountdown() {
   const diff = weddingDate.getTime() - Date.now();
   if (diff <= 0) {
@@ -131,14 +113,62 @@ form.addEventListener("submit", (event) => {
   }
   waitingForResponse = true;
   status.textContent = "Отправляем ваш ответ…";
+   // Блокируем кнопку, чтобы избежать двойной отправки
+  const btn = form.querySelector(".submit-button");
+  btn.disabled = true;
+  btn.style.opacity = "0.6";
+  
+  // Разблокируем через 10 секунд на случай сбоя
+  setTimeout(() => { btn.disabled = false; btn.style.opacity = "1"; }, 10000);
 });
+
+// frame.addEventListener("load", () => {
+//   if (!waitingForResponse) return;
+//   waitingForResponse = false;
+//   status.textContent = "Спасибо! Ваш ответ отправлен. Будем рады увидеться!";
+//   form.reset();
+//   // form.querySelectorAll("[data-stagger]").forEach(el => el.classList.remove("visible"));
+// });
 
 frame.addEventListener("load", () => {
   if (!waitingForResponse) return;
   waitingForResponse = false;
-  status.textContent = "Спасибо! Ваш ответ отправлен. Будем рады увидеться!";
+  
+  const successBlock = document.getElementById("successBlock");
+  const rsvpWrap = document.querySelector(".rsvp-wrap");
+  
+  // Hide the form with fade
+  rsvpWrap.classList.add("form-hidden");
+  
+  // Show success block
+  successBlock.classList.add("visible");
+  // Small delay to trigger transition
+  requestAnimationFrame(() => {
+    successBlock.classList.add("show");
+  });
+  
+  // Reset form
   form.reset();
-  form.querySelectorAll("[data-stagger]").forEach(el => el.classList.remove("visible"));
+  
+  // Re-enable button in case
+  const btn = form.querySelector(".submit-button");
+  btn.disabled = false;
+  btn.style.opacity = "1";
+});
+
+// Close button — return to form (optional, allows re-submission)
+document.getElementById("successClose")?.addEventListener("click", () => {
+  const successBlock = document.getElementById("successBlock");
+  const rsvpWrap = document.querySelector(".rsvp-wrap");
+  
+  successBlock.classList.remove("show");
+  setTimeout(() => {
+    status.textContent = ''
+    successBlock.classList.remove("visible");
+    rsvpWrap.classList.remove("form-hidden");
+    // Scroll to form smoothly
+    rsvpWrap.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, 500);
 });
 
 
