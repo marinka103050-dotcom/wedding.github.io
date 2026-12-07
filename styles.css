@@ -111,10 +111,10 @@ h2 em{font-weight:400;color:#a77b70; font-style: normal;}.body-copy{max-width:59
   50%      { box-shadow: 0 0 70px rgba(236,213,194,.22); }
 }
 
-/* @keyframes swatchReveal {
+@keyframes swatchReveal {
   from { transform: scale(.6) rotate(-8deg); opacity: 0; }
   to   { transform: scale(1) rotate(0); opacity: 1; }
-} */
+}
 
 @keyframes countFlip {
   0%   { transform: translateY(-6px); opacity: .4; }
@@ -221,7 +221,7 @@ h2 em{font-weight:400;color:#a77b70; font-style: normal;}.body-copy{max-width:59
 /* ---------- Свотчи: каскадное «раскрытие» ---------- */
 .swatch { transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
 .swatch:hover { transform: translateY(-6px) scale(1.04); box-shadow: 0 12px 26px #4b302030; }
-/* [data-stagger].visible .swatch { animation: swatchReveal .7s cubic-bezier(.2,.8,.2,1) both; } */
+[data-stagger].visible .swatch { animation: swatchReveal .7s cubic-bezier(.2,.8,.2,1) both; }
 [data-stagger].visible .swatch:nth-child(1) { animation-delay: .05s; }
 [data-stagger].visible .swatch:nth-child(2) { animation-delay: .18s; }
 [data-stagger].visible .swatch:nth-child(3) { animation-delay: .31s; }
